@@ -1,6 +1,6 @@
 # Pi Adaptive Delegate
 
-Pi 按需委派扩展，要求 Node.js 22.19.0 或更新版本。
+Pi 按需委派扩展，要求 Node.js 22.19.0 或更新版本。以下章节按开发阶段 1–5 顺序组织：RPC 执行闭环、证据驱动局部升级、固定波次批量委派、分域投影与按权限还原、对照评测与交付。
 
 ## 安装与验收
 
@@ -21,23 +21,46 @@ npm.cmd test
 npm.cmd run baseline
 ```
 
-## 阶段 2 场景验收
+## 阶段 1 RPC 执行闭环与冷启动基线
 
-1. 简单任务直接完成。子模型、收尾续跑与额外主模型轮次均为零。
-2. 验证证据绑定执行前的版本。编辑使旧失败和旧通过过期，同范围在当前版本复验通过后清除待验收状态。迟到的旧版本失败会被丢弃。
-3. 持续失败触发一次子代理升级和一次收尾续跑。只有同范围复验返回 exit 0 才记录 `revalidation_passed`。
+### 手动冒烟
 
-故障隔离用例让回环 Mock 返回一次 HTTP 429，由主 Pi 重试。在打开门控后可用 `node --import tsx --test test/delegate.e2e.test.ts` 单跑阶段 2。冷启动采集仍使用上面的 `npm.cmd run baseline`。
+```powershell
+pi -e .\src\index.ts --offline --no-session --no-extensions --no-skills --no-context-files --no-mcp --no-tools
+```
 
-决策日志默认追加到 `eval/metrics-decisions.jsonl`，可用 `PI_ADAPTIVE_METRICS_PATH` 覆盖。每行保存时间、任务代际、决策、缺口 ID、预算快照与处置结果。缺口 ID 用固定哈希表示。用例各自写入独立日志。误派和漏派计算由预标注评测集提供分母。
+启动后检查底部状态行显示 `Auto｜待命`，按 Ctrl+D 退出。
 
-## 冷启动基线
+`src/config/` 提供数据边界和角色加载，按 `.pi/agents/` 的 frontmatter 名称查找。 `src/runtime/` 提供 RPC 执行器，`test/` 提供回归与 Mock，`dist/` 存放编译结果。
+
+### 冷启动基线
 
 采集命令连续启动并关闭 5 个全新 Pi 进程，每次关闭后清理临时配置。计时从创建进程到 `get_state` 核验通过。整批成功后写入 `eval/metrics-boot.jsonl`，一行对应一次启动。
 
 ```text
 samples=5 min=333.61 ms median=356.33 ms max=410.11 ms
 ```
+
+## 阶段 2 证据驱动局部升级
+
+### 场景验收
+
+1. 简单任务直接完成。子模型、收尾续跑与额外主模型轮次均为零。
+2. 验证证据绑定执行前的版本。编辑使旧失败和旧通过过期，同范围在当前版本复验通过后清除待验收状态。迟到的旧版本失败会被丢弃。
+3. 持续失败触发一次子代理升级和一次收尾续跑。只有同范围复验返回 exit 0 才记录 `revalidation_passed`。
+
+故障隔离用例让回环 Mock 返回一次 HTTP 429，由主 Pi 重试。在打开门控后可用 `node --import tsx --test test/delegate.e2e.test.ts` 单跑阶段 2。冷启动采集见阶段 1 的 `npm.cmd run baseline`。
+
+决策日志默认追加到 `eval/metrics-decisions.jsonl`，可用 `PI_ADAPTIVE_METRICS_PATH` 覆盖。每行保存时间、任务代际、决策、缺口 ID、预算快照与处置结果。缺口 ID 用固定哈希表示。用例各自写入独立日志。误派和漏派计算由预标注评测集提供分母。
+
+### 委派配置
+
+- `PI_ADAPTIVE_SUB_PROVIDER` 和 `PI_ADAPTIVE_SUB_MODEL` 选择子 Pi 的提供方和模型。
+- `PI_ADAPTIVE_AGENT_DIR_ROOT` 指定隔离目录根。配置 `PI_ADAPTIVE_MOCK_BASE_URL` 后，每次派发会为 HTTP 回环 Mock 生成独立模型配置。也可在根目录提供子进程使用的 `models.json` 模板。
+- 阶段 4 的投影派发统一使用无工具子会话。
+- `PI_ADAPTIVE_MAX_ESCALATIONS` 和 `PI_ADAPTIVE_MAX_SETTLE_CONTINUATIONS` 控制每次用户运行的额度，默认各为 1。
+
+工具结果按执行前的工作区版本记录。默认代际追踪观察 `edit` 和 `write` 的结果。收尾用 Pi 1.8.0 的 `agent_before_settle` 与边界提案格式追加 `custom_message`，请求 `continue: true`。子进程结果返回时复查任务、证据及宿主提供的取消信号。
 
 ## 阶段 3 批量委派
 
@@ -62,15 +85,6 @@ node --import tsx --test test/batch.e2e.test.ts test/batch-acceptance.e2e.test.t
 
 批量配置通过 `PI_ADAPTIVE_MAX_CONCURRENCY`、`PI_ADAPTIVE_MIN_NET_SPEEDUP_MS`、`PI_ADAPTIVE_RETRY_RESERVE_RATIO`、`PI_ADAPTIVE_COLLAB_OVERHEAD_BUDGET_TOKENS` 和 `PI_ADAPTIVE_TOK_OVERHEAD` 设置。准备和合并的初始估算可用 `PI_ADAPTIVE_T_PREP_MS` 与 `PI_ADAPTIVE_T_MERGE_MS` 设置。
 
-## 阶段 2 的委派配置
-
-- `PI_ADAPTIVE_SUB_PROVIDER` 和 `PI_ADAPTIVE_SUB_MODEL` 选择子 Pi 的提供方和模型。
-- `PI_ADAPTIVE_AGENT_DIR_ROOT` 指定隔离目录根。配置 `PI_ADAPTIVE_MOCK_BASE_URL` 后，每次派发会为 HTTP 回环 Mock 生成独立模型配置。也可在根目录提供子进程使用的 `models.json` 模板。
-- 阶段 4 的投影派发统一使用无工具子会话。
-- `PI_ADAPTIVE_MAX_ESCALATIONS` 和 `PI_ADAPTIVE_MAX_SETTLE_CONTINUATIONS` 控制每次用户运行的额度，默认各为 1。
-
-工具结果按执行前的工作区版本记录。默认代际追踪观察 `edit` 和 `write` 的结果。收尾用 Pi 1.8.0 的 `agent_before_settle` 与边界提案格式追加 `custom_message`，请求 `continue: true`。子进程结果返回时复查任务、证据及宿主提供的取消信号。
-
 ## 阶段 4 投影与会话命令
 
 通过 `PI_ADAPTIVE_POLICY_PATH` 指定可信的本地策略。已受信项目可使用 `.pi/adaptive-delegate/policy.json`。策略按实际 `provider`、`baseUrl` 和 `model` 匹配。可分别用 `PI_ADAPTIVE_AGENTS_DIR` 与 `PI_ADAPTIVE_ROLE` 指定角色目录和角色，其 `context_scope` 约束文件快照。
@@ -85,7 +99,7 @@ node --import tsx --test test/batch.e2e.test.ts test/batch-acceptance.e2e.test.t
 
 在 PowerShell 中设置 `$env:PI_RPC_E2E = "1"` 后，运行 `node --import tsx --test test/delegate.e2e.test.ts` 可复跑投影闭环和零请求预览。
 
-## 阶段 4 请求体验收
+### 请求体验收
 
 回归从回环 Mock 读取主、子和获准本地端点的完整请求体。已知且只有占位授权的子端点只收到选中文件和占位符。主 Pi 的续跑首个请求仍携带占位符，本地状态栏恢复合成原值。验证工具的调用和结果先占两次 HTTP 请求，因此续跑首个请求是记录中的第 3 次主请求。
 
@@ -99,20 +113,6 @@ node --import tsx --test test/delegate.e2e.test.ts
 ```
 
 仅开启捕获开关后，五个合成场景会向 `eval/phase4-acceptance.jsonl` 追加可复算证据。每行含场景名、各端点的原样请求体、决策日志及本地 UI 事件。请求头不在证据中。获准本地请求与本地 UI 中的合成原值可用来核对授权边界。
-
-## 手动冒烟
-
-```powershell
-pi -e .\src\index.ts --offline --no-session --no-extensions --no-skills --no-context-files --no-mcp --no-tools
-```
-
-启动后检查底部状态行显示 `Auto｜待命`，按 Ctrl+D 退出。
-
-`src/config/` 提供数据边界和角色加载，按 `.pi/agents/` 的 frontmatter 名称查找。 `src/runtime/` 提供 RPC 执行器，`test/` 提供回归与 Mock，`dist/` 存放编译结果。
-
-## 本地生成的证据文件
-
-`eval/metrics-boot.jsonl`、`eval/phase4-acceptance.jsonl` 与 `test/`、`eval/runs/` 下的运行产物由命令本地生成，含本机绝对路径，不随仓库分发。冷启动基线用 `npm run baseline` 重新生成；阶段 4 证据在设置 `$env:PI_ADAPTIVE_CAPTURE_PRIVACY_AUDIT = "1"` 后重跑 `test/delegate.e2e.test.ts` 重新生成。
 
 ## 阶段 5 评测脚手架
 
@@ -147,7 +147,7 @@ npm run report -- --pilot --runs test/.eval-work --output eval/report/example
 
 默认从 `eval/runs/` 读取每组每题最近一轮正式记录，写入 `eval/report/evaluation-report.md` 和 `.csv`。脚本化 Mock 由 `--pilot` 单独汇总。正式报表保留 36 个任务位置、失败、超时和缺失。C 的误派与漏派按子模型请求和冻结的 4／8 预标注计算，同时列出无法判定数与 `escalated` 日志条数。Provider 总 Token 与 Pi RPC 主会话 Token 各自展示，Mock 用量记为缺失。
 
-## Windows CI 与本地安装
+### Windows CI 与本地安装
 
 Windows 工作流使用 `windows-latest`、Node 24 和 npm 缓存。`push` 与 `pull_request` 依次执行 `npm ci`、`npm run typecheck`、`npm run build`、`npm test`。默认回归跳过 `PI_RPC_E2E` 用例。GitHub Actions 从仓库根目录加载 `.github/workflows/`，将本工程作为仓库根目录时可直接使用自带工作流。
 
@@ -174,6 +174,10 @@ npm pack --pack-destination release
 ```
 
 正式 36 次评测的启动方式和结果汇总见[阶段 5 评测脚手架](#阶段-5-评测脚手架)。本地完整回归可设置 `$env:PI_RPC_E2E='1'` 后运行 `npm test`。
+
+## 本地生成的证据文件
+
+`eval/metrics-boot.jsonl`、`eval/phase4-acceptance.jsonl` 与 `test/`、`eval/runs/` 下的运行产物由命令本地生成，含本机绝对路径，不随仓库分发。冷启动基线用 `npm run baseline` 重新生成；阶段 4 证据在设置 `$env:PI_ADAPTIVE_CAPTURE_PRIVACY_AUDIT = "1"` 后重跑 `test/delegate.e2e.test.ts` 重新生成。
 
 ## License
 
