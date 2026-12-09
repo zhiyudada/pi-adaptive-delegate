@@ -1,0 +1,13 @@
+/node_modules/
+/dist/
+/.npm-cache/
+/release/
+*.tgz
+/test/.eval-work/
+/test/.rpc-*
+/test/.w*-build/
+/test/.w13-final/
+/test/.w13-pilot/
+/eval/runs/
+/eval/metrics-boot.jsonl
+/eval/phase4-acceptance.jsonl
