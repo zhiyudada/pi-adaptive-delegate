@@ -1,0 +1,13 @@
+{
+  "name": "pi-evaluation-fixture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:version": "node checks.mjs version",
+    "check:math": "node checks.mjs math",
+    "check:geometry": "node checks.mjs geometry",
+    "check:deploy-notes": "node checks.mjs deploy-notes",
+    "check:docs": "node checks.mjs docs",
+    "check:chain": "node checks.mjs chain"
+  }
+}

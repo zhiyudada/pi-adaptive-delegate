@@ -1,0 +1,562 @@
+{
+  "schemaVersion": 1,
+  "runtime": {
+    "platform": "win32",
+    "node": "24.19.0",
+    "pi": "1.8.0",
+    "provider": "local OpenAI-compatible Mock"
+  },
+  "measurement": {
+    "unit": "ms",
+    "forecast": "Independent synthetic calibration seed; the matched serial observations do not update the seed.",
+    "actualSerial": "Elapsed time to read the same file snapshots, run the shards in sequence in one ready isolated Pi, and collect the results.",
+    "actualParallel": "Preparation plus fixed-wave execution through child exit and batch merge. Outer model requests and profile writes are outside this interval.",
+    "deviationPercent": "100 * abs(actual - predicted) / predicted",
+    "savings": "Serial time minus parallel time"
+  },
+  "runs": [
+    {
+      "run": 1,
+      "passed": 95,
+      "suiteDurationMs": 17428.4928,
+      "admitted": {
+        "scenario": "admitted_with_serial_control",
+        "fixtureDelayMs": {
+          "a": 1050,
+          "b": 1320,
+          "c": 1130,
+          "d": 1470
+        },
+        "profileSeed": {
+          "serialMs": 1300,
+          "bootMs": 350,
+          "waveMs": 1470
+        },
+        "waves": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ],
+        "peak": 2,
+        "sessionsStarted": 4,
+        "resultCount": 4,
+        "estimates": {
+          "N": 4,
+          "C": 2,
+          "B": 2,
+          "r": 0.2,
+          "S": 5,
+          "T_item_main": 1300,
+          "T_boot": 350,
+          "T_wave_sub": 1470,
+          "T_prep": 25,
+          "T_merge": 25,
+          "T_seq": 5200,
+          "T_par": 3690,
+          "netSpeedupMs": 1510,
+          "Tok_overhead": 64,
+          "collabOverheadTokens": 320
+        },
+        "actual": {
+          "prepMs": 26.848800000000097,
+          "executionMs": 4042.5704,
+          "mergeMs": 0.06089999999949214
+        },
+        "shardAttempts": [
+          {
+            "item_id": "a",
+            "attempts": [
+              {
+                "kind": "initial",
+                "elapsedMs": 1797.7809,
+                "tBootMs": 559.8397,
+                "settleMs": 1200.5277,
+                "exitConfirmed": true
+              }
+            ]
+          },
+          {
+            "item_id": "b",
+            "attempts": [
+              {
+                "kind": "initial",
+                "elapsedMs": 2051.8045999999995,
+                "tBootMs": 578.5043000000001,
+                "settleMs": 1430.6116000000002,
+                "exitConfirmed": true
+              }
+            ]
+          },
+          {
+            "item_id": "c",
+            "attempts": [
+              {
+                "kind": "initial",
+                "elapsedMs": 1658.6225,
+                "tBootMs": 419.1541000000002,
+                "settleMs": 1217.1492000000003,
+                "exitConfirmed": true
+              }
+            ]
+          },
+          {
+            "item_id": "d",
+            "attempts": [
+              {
+                "kind": "initial",
+                "elapsedMs": 1988.7647999999995,
+                "tBootMs": 420.2871,
+                "settleMs": 1535.2243000000003,
+                "exitConfirmed": true
+              }
+            ]
+          }
+        ],
+        "predictedSerialMs": 5200,
+        "actualSerialMs": 5163.460300000001,
+        "serialSamples": [
+          {
+            "itemId": "a",
+            "settleMs": 1168.7016999999996,
+            "summary": "Reviewed a"
+          },
+          {
+            "itemId": "b",
+            "settleMs": 1332.6153000000004,
+            "summary": "Reviewed b"
+          },
+          {
+            "itemId": "c",
+            "settleMs": 1155.7026000000005,
+            "summary": "Reviewed c"
+          },
+          {
+            "itemId": "d",
+            "settleMs": 1497.2056000000002,
+            "summary": "Reviewed d"
+          }
+        ],
+        "predictedParallelMs": 3690,
+        "actualParallelMs": 4069.4800999999998,
+        "predictedSavingsMs": 1510,
+        "actualSavingsMs": 1093.9802000000009,
+        "parallelDeviationPercent": 10.284013550135496,
+        "savingsDeviationPercent": 27.55098013245027,
+        "mockResponses": [
+          {
+            "itemId": "a",
+            "waitMs": 1090.2782000000007
+          },
+          {
+            "itemId": "b",
+            "waitMs": 1320.9350000000013
+          },
+          {
+            "itemId": "c",
+            "waitMs": 1153.5457999999999
+          },
+          {
+            "itemId": "d",
+            "waitMs": 1470.3199999999997
+          }
+        ]
+      },
+      "fallbacks": [
+        {
+          "scenario": "serial_fallback",
+          "reason": "too_few_items",
+          "sessionsStarted": 0,
+          "completedIds": [
+            "a"
+          ]
+        },
+        {
+          "scenario": "serial_fallback",
+          "reason": "over_budget",
+          "sessionsStarted": 0,
+          "completedIds": [
+            "a",
+            "b"
+          ]
+        }
+      ],
+      "retry": {
+        "scenario": "local_retry",
+        "initialWaves": 2,
+        "peak": 2,
+        "resultCount": 3,
+        "sessionLimit": 4,
+        "sessionsStarted": 4,
+        "retries": 1,
+        "distinctRetryProfile": true
+      }
+    },
+    {
+      "run": 2,
+      "passed": 95,
+      "suiteDurationMs": 17528.2966,
+      "admitted": {
+        "scenario": "admitted_with_serial_control",
+        "fixtureDelayMs": {
+          "a": 1050,
+          "b": 1320,
+          "c": 1130,
+          "d": 1470
+        },
+        "profileSeed": {
+          "serialMs": 1300,
+          "bootMs": 350,
+          "waveMs": 1470
+        },
+        "waves": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ],
+        "peak": 2,
+        "sessionsStarted": 4,
+        "resultCount": 4,
+        "estimates": {
+          "N": 4,
+          "C": 2,
+          "B": 2,
+          "r": 0.2,
+          "S": 5,
+          "T_item_main": 1300,
+          "T_boot": 350,
+          "T_wave_sub": 1470,
+          "T_prep": 25,
+          "T_merge": 25,
+          "T_seq": 5200,
+          "T_par": 3690,
+          "netSpeedupMs": 1510,
+          "Tok_overhead": 64,
+          "collabOverheadTokens": 320
+        },
+        "actual": {
+          "prepMs": 19.623199999999997,
+          "executionMs": 3860.7702,
+          "mergeMs": 0.08280000000013388
+        },
+        "shardAttempts": [
+          {
+            "item_id": "a",
+            "attempts": [
+              {
+                "kind": "initial",
+                "elapsedMs": 1585.9990000000003,
+                "tBootMs": 405.9744999999999,
+                "settleMs": 1154.9508,
+                "exitConfirmed": true
+              }
+            ]
+          },
+          {
+            "item_id": "b",
+            "attempts": [
+              {
+                "kind": "initial",
+                "elapsedMs": 1850.3351999999998,
+                "tBootMs": 414.42459999999994,
+                "settleMs": 1401.332,
+                "exitConfirmed": true
+              }
+            ]
+          },
+          {
+            "item_id": "c",
+            "attempts": [
+              {
+                "kind": "initial",
+                "elapsedMs": 1663.1859999999997,
+                "tBootMs": 418.3173999999999,
+                "settleMs": 1225.0960999999998,
+                "exitConfirmed": true
+              }
+            ]
+          },
+          {
+            "item_id": "d",
+            "attempts": [
+              {
+                "kind": "initial",
+                "elapsedMs": 2008.6785,
+                "tBootMs": 418.6795000000002,
+                "settleMs": 1559.8436000000002,
+                "exitConfirmed": true
+              }
+            ]
+          }
+        ],
+        "predictedSerialMs": 5200,
+        "actualSerialMs": 5144.687599999999,
+        "serialSamples": [
+          {
+            "itemId": "a",
+            "settleMs": 1156.9964,
+            "summary": "Reviewed a"
+          },
+          {
+            "itemId": "b",
+            "settleMs": 1338.9317999999994,
+            "summary": "Reviewed b"
+          },
+          {
+            "itemId": "c",
+            "settleMs": 1151.8531000000003,
+            "summary": "Reviewed c"
+          },
+          {
+            "itemId": "d",
+            "settleMs": 1488.9764999999998,
+            "summary": "Reviewed d"
+          }
+        ],
+        "predictedParallelMs": 3690,
+        "actualParallelMs": 3880.4762,
+        "predictedSavingsMs": 1510,
+        "actualSavingsMs": 1264.2113999999992,
+        "parallelDeviationPercent": 5.161956639566397,
+        "savingsDeviationPercent": 16.27739072847687,
+        "mockResponses": [
+          {
+            "itemId": "a",
+            "waitMs": 1079.3930999999993
+          },
+          {
+            "itemId": "b",
+            "waitMs": 1321.955399999999
+          },
+          {
+            "itemId": "c",
+            "waitMs": 1149.7335999999996
+          },
+          {
+            "itemId": "d",
+            "waitMs": 1483.560300000001
+          }
+        ]
+      },
+      "fallbacks": [
+        {
+          "scenario": "serial_fallback",
+          "reason": "too_few_items",
+          "sessionsStarted": 0,
+          "completedIds": [
+            "a"
+          ]
+        },
+        {
+          "scenario": "serial_fallback",
+          "reason": "over_budget",
+          "sessionsStarted": 0,
+          "completedIds": [
+            "a",
+            "b"
+          ]
+        }
+      ],
+      "retry": {
+        "scenario": "local_retry",
+        "initialWaves": 2,
+        "peak": 2,
+        "resultCount": 3,
+        "sessionLimit": 4,
+        "sessionsStarted": 4,
+        "retries": 1,
+        "distinctRetryProfile": true
+      }
+    },
+    {
+      "run": 3,
+      "passed": 95,
+      "suiteDurationMs": 17704.0475,
+      "admitted": {
+        "scenario": "admitted_with_serial_control",
+        "fixtureDelayMs": {
+          "a": 1050,
+          "b": 1320,
+          "c": 1130,
+          "d": 1470
+        },
+        "profileSeed": {
+          "serialMs": 1300,
+          "bootMs": 350,
+          "waveMs": 1470
+        },
+        "waves": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ],
+        "peak": 2,
+        "sessionsStarted": 4,
+        "resultCount": 4,
+        "estimates": {
+          "N": 4,
+          "C": 2,
+          "B": 2,
+          "r": 0.2,
+          "S": 5,
+          "T_item_main": 1300,
+          "T_boot": 350,
+          "T_wave_sub": 1470,
+          "T_prep": 25,
+          "T_merge": 25,
+          "T_seq": 5200,
+          "T_par": 3690,
+          "netSpeedupMs": 1510,
+          "Tok_overhead": 64,
+          "collabOverheadTokens": 320
+        },
+        "actual": {
+          "prepMs": 18.380800000000022,
+          "executionMs": 3951.9372000000003,
+          "mergeMs": 0.09959999999955471
+        },
+        "shardAttempts": [
+          {
+            "item_id": "a",
+            "attempts": [
+              {
+                "kind": "initial",
+                "elapsedMs": 1594.8119,
+                "tBootMs": 430.4069999999999,
+                "settleMs": 1137.8575999999998,
+                "exitConfirmed": true
+              }
+            ]
+          },
+          {
+            "item_id": "b",
+            "attempts": [
+              {
+                "kind": "initial",
+                "elapsedMs": 1879.4506999999999,
+                "tBootMs": 421.5258,
+                "settleMs": 1413.9831,
+                "exitConfirmed": true
+              }
+            ]
+          },
+          {
+            "item_id": "c",
+            "attempts": [
+              {
+                "kind": "initial",
+                "elapsedMs": 1727.0319000000004,
+                "tBootMs": 471.31600000000026,
+                "settleMs": 1227.9514999999997,
+                "exitConfirmed": true
+              }
+            ]
+          },
+          {
+            "item_id": "d",
+            "attempts": [
+              {
+                "kind": "initial",
+                "elapsedMs": 2070.4819,
+                "tBootMs": 473.71939999999995,
+                "settleMs": 1575.8775999999993,
+                "exitConfirmed": true
+              }
+            ]
+          }
+        ],
+        "predictedSerialMs": 5200,
+        "actualSerialMs": 5136.6018,
+        "serialSamples": [
+          {
+            "itemId": "a",
+            "settleMs": 1153.6992000000005,
+            "summary": "Reviewed a"
+          },
+          {
+            "itemId": "b",
+            "settleMs": 1339.9692999999997,
+            "summary": "Reviewed b"
+          },
+          {
+            "itemId": "c",
+            "settleMs": 1143.4908999999998,
+            "summary": "Reviewed c"
+          },
+          {
+            "itemId": "d",
+            "settleMs": 1490.932600000001,
+            "summary": "Reviewed d"
+          }
+        ],
+        "predictedParallelMs": 3690,
+        "actualParallelMs": 3970.4175999999998,
+        "predictedSavingsMs": 1510,
+        "actualSavingsMs": 1166.1842000000006,
+        "parallelDeviationPercent": 7.599392953929533,
+        "savingsDeviationPercent": 22.769258278145657,
+        "mockResponses": [
+          {
+            "itemId": "b",
+            "waitMs": 1332.8459999999995
+          },
+          {
+            "itemId": "a",
+            "waitMs": 1056.0772000000015
+          },
+          {
+            "itemId": "d",
+            "waitMs": 1489.8912999999993
+          },
+          {
+            "itemId": "c",
+            "waitMs": 1142.9316
+          }
+        ]
+      },
+      "fallbacks": [
+        {
+          "scenario": "serial_fallback",
+          "reason": "too_few_items",
+          "sessionsStarted": 0,
+          "completedIds": [
+            "a"
+          ]
+        },
+        {
+          "scenario": "serial_fallback",
+          "reason": "over_budget",
+          "sessionsStarted": 0,
+          "completedIds": [
+            "a",
+            "b"
+          ]
+        }
+      ],
+      "retry": {
+        "scenario": "local_retry",
+        "initialWaves": 2,
+        "peak": 2,
+        "resultCount": 3,
+        "sessionLimit": 4,
+        "sessionsStarted": 4,
+        "retries": 1,
+        "distinctRetryProfile": true
+      }
+    }
+  ]
+}

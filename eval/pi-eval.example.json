@@ -1,0 +1,8 @@
+{
+  "model": "your-model-id",
+  "endpoints": {
+    "main":     { "baseUrl": "https://your-openai-compatible-endpoint.example/v1", "apiKey": "MAIN_API_KEY" },
+    "external": { "baseUrl": "https://your-openai-compatible-endpoint.example/v1", "apiKey": "EXTERNAL_API_KEY" },
+    "local":    { "baseUrl": "https://your-local-or-trusted-endpoint.example/v1", "apiKey": "LOCAL_API_KEY" }
+  }
+}

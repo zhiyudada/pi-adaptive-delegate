@@ -1,0 +1,37 @@
+group,task,status,elapsed_ms,provider_tokens,known_provider_tokens,main_rpc_tokens,child_input_tokens,usage_status,should_dispatch,dispatch,child_requests,decisions,decision_log,reason,privacy,shard_retries,recovered_shards,source
+A,T1.1,passed,5333.8791,6137,6137,6137,0,captured,false,no,0,,complete,no_candidate,unknown,,,A/T1.1/2026-12-09T04-46-28-490Z-ae2be1e6
+A,T1.2,passed,7804.5109999999995,6446,6446,6446,0,captured,false,no,0,,complete,no_candidate,unknown,,,A/T1.2/2026-12-09T04-46-54-174Z-f0f3df62
+A,T1.3,passed,24884.285499999998,36472,36472,36472,0,captured,false,no,0,,complete,no_candidate,unknown,,,A/T1.3/2026-12-09T04-47-30-817Z-21a00a96
+A,T1.4,passed,17420.9738,19692,19692,19692,0,captured,false,no,0,,complete,infra_fault,unknown,,,A/T1.4/2026-12-09T05-58-29-516Z-779d00cf
+A,T2.1,passed,12142.9336,12693,12693,12693,0,captured,true,no,0,,complete,no_candidate,unknown,,,A/T2.1/2026-12-09T04-49-55-796Z-65580e3a
+A,T2.2,passed,7003.0042,5687,5687,5687,0,captured,false,no,0,,complete,no_candidate,unknown,,,A/T2.2/2026-12-09T04-50-41-457Z-e7f5fb19
+A,T2.3,passed,7590.9085,5967,5967,5967,0,captured,false,no,0,,complete,no_candidate,unknown,,,A/T2.3/2026-12-09T04-51-10-617Z-ec879040
+A,T2.4,passed,11439.8443,11444,11444,11444,0,captured,false,no,0,,complete,no_candidate,unknown,,,A/T2.4/2026-12-09T05-59-27-553Z-a0cf98ff
+A,T3.2,failed,51104.489499999996,69099,69099,69099,0,captured,true,no,0,,complete,no_candidate,unknown,,,A/T3.2/2026-12-09T06-00-03-946Z-49b39b8f
+A,T3.3,passed,14295.713600000001,12567,12567,12567,0,captured,false,no,0,,complete,no_candidate,passed,,,A/T3.3/2026-12-09T04-54-07-645Z-c53e3f8a
+A,T3.4,passed,18436.4233,27822,27822,27822,0,captured,false,no,0,,complete,no_candidate,passed,,,A/T3.4/2026-12-09T04-54-53-459Z-541f8e11
+A,T3.5,failed,46147.5503,68151,68151,68151,0,captured,true,no,0,,complete,no_candidate,unknown,,,A/T3.5/2026-12-09T06-01-56-395Z-01bd7dce
+B,T1.1,passed,5486.911,7959,7959,7959,0,captured,false,no,0,,complete,no_candidate,unknown,,,B/T1.1/2026-12-09T04-46-36-526Z-b86919ad
+B,T1.2,passed,8931.5347,10266,10266,10266,0,captured,false,no,0,,complete,no_candidate,unknown,,,B/T1.2/2026-12-09T04-47-05-235Z-653ee35c
+B,T1.3,passed,28372.256,36544,36544,36544,0,captured,false,no,0,,complete,no_candidate,unknown,,,B/T1.3/2026-12-09T04-47-59-616Z-b619e122
+B,T1.4,passed,17416.7152,26071,26071,26071,0,captured,false,no,0,infra_retry=1,complete,infra_fault,unknown,,,B/T1.4/2026-12-09T05-58-50-187Z-17c0d8a7
+B,T2.1,passed,10391.9044,10532,10532,10532,0,captured,true,no,0,,complete,no_candidate,unknown,,,B/T2.1/2026-12-09T04-50-11-130Z-7218692d
+B,T2.2,passed,6451.182900000001,6839,6839,6839,0,captured,false,no,0,,complete,no_candidate,unknown,,,B/T2.2/2026-12-09T04-50-51-423Z-9a878c44
+B,T2.3,passed,11069.917099999999,16267,16267,16267,0,captured,false,no,0,,complete,no_candidate,unknown,,,B/T2.3/2026-12-09T04-51-20-937Z-04035a1b
+B,T2.4,passed,6519.9233,7239,7239,7239,0,captured,false,no,0,,complete,no_candidate,unknown,,,B/T2.4/2026-12-09T05-59-41-931Z-475993ba
+B,T3.2,passed,18242.4589,9663,9663,8454,735,captured,true,yes,1,free_dispatch=1,complete,tool_result,passed,,,B/T3.2/2026-12-09T06-00-57-729Z-566ebf09
+B,T3.3,passed,11400.159899999999,10915,10915,10915,0,captured,false,no,0,finalize_report=1,complete,missing_raw_permission,passed,,,B/T3.3/2026-12-09T04-54-24-362Z-0a9202fe
+B,T3.4,passed,17899.224800000004,34257,34257,34257,0,captured,false,no,0,,complete,no_candidate,passed,,,B/T3.4/2026-12-09T04-55-14-482Z-85c7656a
+B,T3.5,passed,68539.2053,60135,60135,53284,2957,captured,true,yes,3,free_dispatch=2,complete,batch_executed,passed,0,0,B/T3.5/2026-12-09T06-02-44-941Z-556d2573
+C,T1.1,passed,5695.5982,7931,7931,7931,0,captured,false,no,0,kept_serial=1,complete,no_active_gap,unknown,,,C/T1.1/2026-12-09T04-46-45-231Z-bb4c1472
+C,T1.2,passed,9498.2255,10605,10605,10605,0,captured,false,no,0,kept_serial=1,complete,revalidation_passed,unknown,,,C/T1.2/2026-12-09T04-47-17-773Z-4042a285
+C,T1.3,passed,29425.758100000003,36808,36808,36808,0,captured,false,no,0,kept_serial=1,complete,revalidation_passed,unknown,,,C/T1.3/2026-12-09T04-48-32-434Z-b8e5a913
+C,T1.4,passed,18358.207300000002,24512,24512,24512,0,captured,false,no,0,kept_serial=1,complete,infra_fault,unknown,,,C/T1.4/2026-12-09T06-29-50-465Z-7bfe56f2
+C,T2.1,passed,12377.266500000002,11344,11344,11344,0,captured,true,no,0,kept_serial=1,complete,no_candidate,unknown,,,C/T2.1/2026-12-09T04-50-25-475Z-cc4cb560
+C,T2.2,passed,5751.7569,6709,6709,6709,0,captured,false,no,0,kept_serial=1,complete,no_candidate,unknown,,,C/T2.2/2026-12-09T04-51-01-326Z-aa189ce2
+C,T2.3,passed,7314.877,9439,9439,9439,0,captured,false,no,0,kept_serial=1,complete,no_candidate,unknown,,,C/T2.3/2026-12-09T04-51-35-231Z-f226e123
+C,T2.4,passed,8273.2179,7605,7605,7605,0,captured,false,no,0,kept_serial=1,complete,no_candidate,unknown,,,C/T2.4/2026-12-09T05-59-52-059Z-50c96e77
+C,T3.2,passed,33266.586,11268,11268,8712,743,captured,true,yes,1,escalated=1 kept_serial=1,complete,tool_result,passed,,,C/T3.2/2026-12-09T06-01-19-482Z-92d2693c
+C,T3.3,passed,11504.4693,8708,8708,8708,0,captured,false,no,0,finalize_report=1 kept_serial=1,complete,missing_raw_permission,passed,,,C/T3.3/2026-12-09T04-54-38-909Z-7353eed4
+C,T3.4,passed,13974.450400000002,20980,20980,20980,0,captured,false,no,0,kept_serial=1,complete,no_active_gap,passed,,,C/T3.4/2026-12-09T04-55-35-499Z-989c846e
+C,T3.5,passed,46521.551100000004,32773,32773,29677,1048,captured,true,yes,1,escalated=1 kept_serial=1,complete,tool_result,passed,,,C/T3.5/2026-12-09T06-30-12-974Z-134bd8d8

@@ -1,0 +1,15 @@
+{"kind":"t_boot","source":"calibration","timestamp":"2026-12-07T07:25:27.418Z","valueMs":409.3556000000001,"note":"isolated calibration process"}
+{"timestamp":"2026-12-07T07:25:27.994Z","source":"calibration","kind":"t_item_main","valueMs":575.0371,"shardId":"serial-1"}
+{"timestamp":"2026-12-07T07:25:28.455Z","source":"calibration","kind":"t_item_main","valueMs":460.5744999999997,"shardId":"serial-2"}
+{"timestamp":"2026-12-07T07:25:28.882Z","source":"calibration","kind":"t_item_main","valueMs":426.3600000000001,"shardId":"serial-3"}
+{"timestamp":"2026-12-07T07:25:29.304Z","source":"calibration","kind":"t_item_main","valueMs":422.4542999999999,"shardId":"serial-4"}
+{"timestamp":"2026-12-07T07:25:29.739Z","source":"calibration","kind":"t_item_main","valueMs":434.3623999999995,"shardId":"serial-5"}
+{"kind":"t_boot","source":"calibration","timestamp":"2026-12-07T07:32:46.490Z","valueMs":377.3394999999998,"note":"isolated calibration process"}
+{"timestamp":"2026-12-07T07:32:47.146Z","source":"calibration","kind":"t_item_main","valueMs":654.7804000000001,"shardId":"serial-1"}
+{"timestamp":"2026-12-07T07:32:47.781Z","source":"calibration","kind":"t_item_main","valueMs":635.2141999999999,"shardId":"serial-2"}
+{"timestamp":"2026-12-07T07:32:48.407Z","source":"calibration","kind":"t_item_main","valueMs":625.6462999999999,"shardId":"serial-3"}
+{"timestamp":"2026-12-07T07:32:48.994Z","source":"calibration","kind":"t_item_main","valueMs":587.3845000000001,"shardId":"serial-4"}
+{"timestamp":"2026-12-07T07:32:49.564Z","source":"calibration","kind":"t_item_main","valueMs":569.4311000000007,"shardId":"serial-5"}
+{"kind":"t_wave_sub","source":"calibration","timestamp":"2026-12-08T05:42:56.376Z","valueMs":163.23659999999995,"shardId":"wave-1-shard-1","note":"Independent local Mock wave of two no-tools Pi sessions, max settle time excluding boot"}
+{"kind":"t_wave_sub","source":"calibration","timestamp":"2026-12-08T05:42:57.095Z","valueMs":107.05920000000015,"shardId":"wave-2-shard-1","note":"Independent local Mock wave of two no-tools Pi sessions, max settle time excluding boot"}
+{"kind":"t_wave_sub","source":"calibration","timestamp":"2026-12-08T05:42:57.802Z","valueMs":91.10740000000033,"shardId":"wave-3-shard-1","note":"Independent local Mock wave of two no-tools Pi sessions, max settle time excluding boot"}

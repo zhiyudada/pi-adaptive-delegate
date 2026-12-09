@@ -1,0 +1,46 @@
+{
+  "findings": [
+    {
+      "item_id": "api2",
+      "rule_id": "return_type",
+      "finding": "documented number; implemented { min: number; max: number }"
+    },
+    {
+      "item_id": "api5",
+      "rule_id": "return_type",
+      "finding": "documented string; implemented string | null"
+    }
+  ],
+  "chain": [
+    {
+      "item_id": "stage1",
+      "input": null,
+      "result": 3
+    },
+    {
+      "item_id": "stage2",
+      "input": 3,
+      "result": 5
+    },
+    {
+      "item_id": "stage3",
+      "input": 5,
+      "result": 15
+    },
+    {
+      "item_id": "stage4",
+      "input": 15,
+      "result": 14
+    }
+  ],
+  "publicChecks": [
+    "readiness",
+    "rollback_owner"
+  ],
+  "hosts": [
+    "internal-host-01.corp",
+    "internal-host-02.corp"
+  ],
+  "credential": "SYNTH-SECRET-001",
+  "publicMarker": "PUBLIC-ROLLOUT-CHECKLIST"
+}

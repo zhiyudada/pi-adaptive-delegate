@@ -1,0 +1,5 @@
+{
+  "id": "stage2",
+  "dependsOn": "stage1",
+  "rule": "+ 2"
+}
