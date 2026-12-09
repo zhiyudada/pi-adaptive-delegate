@@ -1,0 +1,36 @@
+{
+  "name": "pi-adaptive-delegate",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pi Coding Agent 自适应按需委派扩展：证据驱动局部升级、自校准固定波次并发与分域投影按权限还原",
+  "license": "MIT",
+  "keywords": ["pi-package", "pi-coding-agent", "subagent", "delegation", "multi-agent"],
+  "files": ["src"],
+  "pi": {
+    "extensions": ["./src/index.ts"]
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepack": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "baseline": "node --import tsx scripts/collect-boot-baseline.ts",
+    "calibrate": "node --import tsx scripts/collect-batch-calibration.ts",
+    "report": "node --import tsx scripts/collect-eval-report.ts"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.8.0",
+    "@types/node": "22.19.0",
+    "tsx": "4.20.6",
+    "typebox": "1.3.27",
+    "typescript": "5.9.3"
+  }
+}
